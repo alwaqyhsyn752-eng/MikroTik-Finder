@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json,ttf
 version = 1.0.0
 
-requirements = python3==3.10.12,cython==0.29.33,kivy==2.2.1,kivymd==1.2.0,pillow,aiohttp==3.8.6,async-timeout==4.0.2,beautifulsoup4,chardet,multidict,yarl,attrs,frozenlist,pyjnius,plyer,android
+requirements = python3==3.13.9,hostpython3==3.13.9,cython==0.29.33,kivy==2.2.1,kivymd==1.2.0,pillow,aiohttp==3.8.6,async-timeout==4.0.2,beautifulsoup4,chardet,multidict,yarl,attrs,frozenlist,pyjnius,plyer,android
 
 orientation = portrait
 fullscreen = 1
