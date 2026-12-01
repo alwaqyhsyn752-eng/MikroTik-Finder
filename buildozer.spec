@@ -7,7 +7,7 @@ source.include_exts = py,png,jpg,kv,atlas,json,ttf
 version = 1.0.0
 
 # إصدارات متوافقة ومختبرة
-requirements = python3==3.10.12,kivy==2.3.0,kivymd==1.2.0,pillow,aiohttp==3.8.6,async-timeout==4.0.2,beautifulsoup4,chardet,multidict,yarl,attrs,pyjnius,plyer,android
+requirements = python3==3.10.12,cython==0.29.33,kivy==2.2.1,kivymd==1.2.0,pillow,aiohttp==3.8.6,async-timeout==4.0.2,beautifulsoup4,chardet,multidict,yarl,attrs,frozenlist,pyjnius,plyer,android
 
 orientation = portrait
 fullscreen = 1
@@ -34,3 +34,7 @@ icon.filename = %(source.dir)s/icon.png
 [buildozer]
 log_level = 2
 warn_on_root = 1
+
+[buildozer]
+log_level = 2
+p4a.branch = develop
