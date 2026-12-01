@@ -5,30 +5,28 @@ package.domain = org.mtf
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json,ttf
 version = 1.0.0
-requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow,aiohttp,beautifulsoup4,pyjnius,plyer,android
+
+# ✅ تثبيت إصدارات متوافقة ومُختبرة
+requirements = python3==3.10.12,kivy==2.3.0,kivymd==1.2.0,pillow,aiohttp==3.8.6,async-timeout==4.0.2,beautifulsoup4,chardet,multidict,yarl,pyjnius,plyer,android
+
 orientation = portrait
 fullscreen = 1
 
-# ⚡ الصلاحيات
-android.permissions = INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK, FOREGROUND_SERVICE, POST_NOTIFICATIONS, ACCESS_WIFI_STATE
+# ✅ الصلاحيات
+android.permissions = INTERNET,ACCESS_NETWORK_STATE,WAKE_LOCK,FOREGROUND_SERVICE,POST_NOTIFICATIONS
 
-# ⚡ منع الإيقاف في الخلفية + الحفاظ على الشاشة
+# ✅ منع الإيقاف في الخلفية
 android.pause = False
 android.wakelock = True
 android.stop_locks_on_pause = False
-android.allow_backup = True
+
+# ✅ إعدادات Android المتوافقة (NDK 25b هو المفتاح)
 android.api = 33
 android.minapi = 24
 android.ndk_api = 24
+android.ndk = 25b
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
+android.use_aapt2 = True
 
-# ⚡ الأيقونة
 icon.filename = %(source.dir)s/icon.png
-
-# ⚡ تشغيل في الخلفية
-android.foreground_service = True
-
-[buildozer]
-log_level = 2
-warn_on_root = 1
