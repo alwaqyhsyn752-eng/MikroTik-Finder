@@ -30,3 +30,4 @@ icon.filename = %(source.dir)s/icon.png
 log_level = 2
 warn_on_root = 1
 p4a.branch = develop
+# direct build Wed Dec  2 20:39:59 +03 2026
