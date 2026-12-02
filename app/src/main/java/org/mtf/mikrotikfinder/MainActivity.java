@@ -1,6 +1,7 @@
 package org.mtf.mikrotikfinder;
 
 import android.app.Activity;
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
@@ -13,7 +14,6 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import androidx.core.app.NotificationCompat;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -87,10 +87,15 @@ public class MainActivity extends Activity {
                     while ((line = in.readLine()) != null) response.append(line);
                     in.close();
 
-                    final String result = response.toString().replace("'", "\\'").replace("\n", "");
+                    // تأمين النص قبل إرساله للجافا سكريبت
+                    final String result = response.toString()
+                            .replace("\\", "\\\\")
+                            .replace("'", "\\'")
+                            .replace("\n", "\\n")
+                            .replace("\r", "");
+
                     runOnUiThread(() -> webView.evaluateJavascript("window.onNativeResponse('" + reqId + "', '" + result + "');", null));
                 } catch (Exception e) {
-                    final String err = e.getMessage();
                     runOnUiThread(() -> webView.evaluateJavascript("window.onNativeResponse('" + reqId + "', 'ERROR');", null));
                 }
             });
@@ -100,14 +105,20 @@ public class MainActivity extends Activity {
         public void showNotification(final String voucher) {
             NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
             String channelId = "mikrotik_found";
+            
+            Notification.Builder builder;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 nm.createNotificationChannel(new NotificationChannel(channelId, "Found", NotificationManager.IMPORTANCE_HIGH));
+                builder = new Notification.Builder(mContext, channelId);
+            } else {
+                builder = new Notification.Builder(mContext);
             }
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(mContext, channelId)
-                    .setSmallIcon(android.R.drawable.ic_dialog_info)
-                    .setContentTitle("✅ تم إيجاد كرت صحيح!")
-                    .setContentText("الكرت: " + voucher)
-                    .setPriority(NotificationCompat.PRIORITY_HIGH);
+            
+            builder.setSmallIcon(android.R.drawable.ic_dialog_info)
+                   .setContentTitle("✅ تم إيجاد كرت صحيح!")
+                   .setContentText("الكرت: " + voucher)
+                   .setPriority(Notification.PRIORITY_HIGH)
+                   .setAutoCancel(true);
             nm.notify(1, builder.build());
         }
 
