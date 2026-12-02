@@ -6,7 +6,8 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json,ttf
 version = 1.0.0
 
-requirements = python3==3.10.12,cython==0.29.36,kivy==2.3.0,kivymd==1.2.0,pillow,httpx==0.27.2,httpcore==1.0.6,h11==0.14.0,certifi,idna,sniffio,anyio,beautifulsoup4,soupsieve,chardet,pyjnius,plyer,android
+# تثبيت python3 و hostpython3 على 3.13.9 (أعلى إصدار يدعمه Kivy 2.3.1)
+requirements = python3==3.13.9,hostpython3==3.13.9,cython==0.29.36,kivy==2.3.1,kivymd==1.2.0,pillow,httpx==0.27.2,httpcore==1.0.6,h11==0.14.0,certifi,idna,sniffio,anyio,beautifulsoup4,soupsieve,chardet,pyjnius,plyer,android
 
 orientation = portrait
 fullscreen = 1
