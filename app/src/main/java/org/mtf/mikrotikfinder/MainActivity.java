@@ -2,24 +2,35 @@ package org.mtf.mikrotikfinder;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.widget.TextView;
-import com.chaquo.python.Python;
-import com.chaquo.python.android.AndroidPlatform;
+import android.webkit.WebView;
+import android.webkit.WebSettings;
+import android.os.PowerManager;
+import android.content.Context;
 
 public class MainActivity extends Activity {
+    private PowerManager.WakeLock wakeLock;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WebView webView = new WebView(this);
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowUniversalAccessFromFileURLs(true);
+        settings.setAllowFileAccessFromFileURLs(true);
         
-        TextView textView = new TextView(this);
-        textView.setText("MikroTik Finder is Loading Python...");
-        textView.setTextSize(20);
-        setContentView(textView);
+        webView.loadUrl("file:///android_asset/index.html");
+        setContentView(webView);
 
-        if (!Python.isStarted()) {
-            Python.start(new AndroidPlatform(this));
-        }
-        
-        textView.setText("✅ Python & Chaquopy Loaded Successfully!\n\nReady to build the UI.");
+        PowerManager powerManager = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MikroTik::WakeLock");
+        wakeLock.acquire();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+        super.onDestroy();
     }
 }
