@@ -2,6 +2,7 @@ name: Build APK
 on:
   push: { branches: [main] }
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,10 +12,8 @@ jobs:
         with: { java-version: '17', distribution: 'temurin' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle wrapper --gradle-version 8.7
-      - run: chmod +x ./gradlew
-      - name: Build APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Build Debug APK
+        run: gradle wrapper --gradle-version 8.7 && chmod +x ./gradlew && ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: App-APK
