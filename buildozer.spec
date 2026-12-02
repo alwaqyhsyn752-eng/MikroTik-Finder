@@ -5,8 +5,9 @@ package.domain = org.mtf
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json,ttf
 version = 1.0.0
+p4a.branch = develop
 
-requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow,httpx==0.27.2,httpcore==1.0.6,h11==0.14.0,certifi,idna,sniffio,anyio,beautifulsoup4,soupsieve,chardet,pyjnius,plyer,android
+requirements = python3==3.10.11,kivy==2.3.0,kivymd==1.2.0,pillow,httpx==0.27.2,httpcore==1.0.6,h11==0.14.0,certifi,idna,sniffio,anyio,beautifulsoup4,soupsieve,chardet,pyjnius,plyer,android
 
 orientation = portrait
 fullscreen = 1
@@ -16,9 +17,9 @@ android.pause = False
 android.wakelock = True
 android.stop_locks_on_pause = False
 
-android.api = 31
+android.api = 33
 android.minapi = 24
-android.ndk_api = 24
+android.ndk_api = 21
 android.ndk = 25b
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
