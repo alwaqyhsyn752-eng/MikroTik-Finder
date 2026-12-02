@@ -1,8 +1,8 @@
 plugins {
-    id 'com.android.application'
+    id "com.android.application"
 }
 android {
-    namespace 'org.mtf.mikrotikfinder'
+    namespace "org.mtf.mikrotikfinder"
     compileSdk 34
     defaultConfig {
         applicationId "org.mtf.mikrotikfinder"
