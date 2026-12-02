@@ -10,19 +10,21 @@ requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow,httpx==0.27.2,httpcore==
 
 orientation = portrait
 fullscreen = 1
+
 android.permissions = INTERNET,ACCESS_NETWORK_STATE,WAKE_LOCK,FOREGROUND_SERVICE,POST_NOTIFICATIONS
 android.pause = False
 android.wakelock = True
 android.stop_locks_on_pause = False
+
 android.api = 31
 android.minapi = 24
 android.ndk_api = 24
 android.ndk = 25b
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
+
 icon.filename = %(source.dir)s/icon.png
 
 [buildozer]
 log_level = 2
 warn_on_root = 1
-p4a.branch = v2023.09.16
