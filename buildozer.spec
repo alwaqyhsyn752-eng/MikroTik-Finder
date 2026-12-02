@@ -7,7 +7,7 @@ source.include_exts = py,png,jpg,kv,atlas,json,ttf
 version = 1.0.0
 p4a.branch = develop
 
-requirements = python3==3.10.11,kivy==2.3.0,kivymd==1.2.0,pillow,httpx==0.27.2,httpcore==1.0.6,h11==0.14.0,certifi,idna,sniffio,anyio,beautifulsoup4,soupsieve,chardet,pyjnius,plyer,android
+requirements = hostpython3==3.10.11,python3==3.10.11,kivy==2.3.0,kivymd==1.2.0,pillow,httpx==0.27.2,httpcore==1.0.6,h11==0.14.0,certifi,idna,sniffio,anyio,beautifulsoup4,soupsieve,chardet,pyjnius,plyer,android
 
 orientation = portrait
 fullscreen = 1
