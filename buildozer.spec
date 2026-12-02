@@ -20,7 +20,7 @@ android.stop_locks_on_pause = False
 android.api = 33
 android.minapi = 24
 android.ndk_api = 21
-android.ndk = 25b
+android.ndk = 28c
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
 
